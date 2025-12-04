@@ -6,25 +6,20 @@ import { View } from "react-native";
 export default function Index() {
   GoogleSignin.configure({
     webClientId:
-      "735208641600-rn1dlm5nq80tr7crii56r0207qcj9uad.apps.googleusercontent.com",
+      "735208641600-mm13i6sr68k3l86hus5rilubnl84ftha.apps.googleusercontent.com",
     scopes: ["profile", "email"],
     offlineAccess: true,
     forceCodeForRefreshToken: false,
   });
   const GoogleLogin = async () => {
-    // check if users' device has google play services
-    await GoogleSignin.hasPlayServices();
-
+    // await GoogleSignin.hasPlayServices();
     // initiates signIn process
-    const userInfo = await GoogleSignin.signIn();
-    return userInfo;
   };
 
   const googleSignIn = async () => {
     try {
-      const response = await GoogleLogin();
-      const { idToken, user } = response.data ?? {};
-      console.log("token:", response?.data);
+      const userInfo = await GoogleSignin.signIn();
+      console.log("user info:", userInfo);
     } catch (error) {
       console.log("Error", error);
     }
