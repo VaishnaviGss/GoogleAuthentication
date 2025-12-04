@@ -2,8 +2,10 @@ import {
   GoogleSignin,
   GoogleSigninButton,
 } from "@react-native-google-signin/google-signin";
-import { View } from "react-native";
+import { useRouter } from "expo-router";
+import { Button, View } from "react-native";
 export default function Index() {
+  const router = useRouter();
   GoogleSignin.configure({
     webClientId:
       "735208641600-mm13i6sr68k3l86hus5rilubnl84ftha.apps.googleusercontent.com",
@@ -18,6 +20,7 @@ export default function Index() {
 
   const googleSignIn = async () => {
     try {
+      console.log("Inside");
       const userInfo = await GoogleSignin.signIn();
       console.log("user info:", userInfo);
     } catch (error) {
@@ -33,6 +36,8 @@ export default function Index() {
       }}
     >
       <GoogleSigninButton onPress={googleSignIn} />
+      <Button title="Click" onPress={() => router.push("/authSessionExpo")} />
+      <Button title="Click" onPress={() => router.push("/AnotherAuth")} />
     </View>
   );
 }

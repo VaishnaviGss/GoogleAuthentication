@@ -1,0 +1,45 @@
+import {
+  GoogleSignin,
+  statusCodes,
+} from "@react-native-google-signin/google-signin";
+import React, { useEffect } from "react";
+import { Button, StyleSheet, View } from "react-native";
+
+const signIn = async () => {
+  try {
+    await GoogleSignin.hasPlayServices();
+    const res = await GoogleSignin.signIn();
+  } catch (error: any) {
+    switch (error.code) {
+      case statusCodes.SIGN_IN_CANCELLED:
+        console.error("User Sign In is required");
+        break;
+      case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
+        console.error("Google Play Services are needed");
+        break;
+    }
+    console.log("Error", error);
+  }
+};
+const signOut = async () => {
+  GoogleSignin.revokeAccess();
+  GoogleSignin.signOut();
+};
+
+const AnotherAuth = () => {
+  const configGoogleSignIn = () => {
+    GoogleSignin.configure();
+  };
+  useEffect(() => {
+    configGoogleSignIn(); // will execute everytime the component mounts
+  }, []);
+  return (
+    <View>
+      <Button title="Click" onPress={signIn} />
+    </View>
+  );
+};
+
+export default AnotherAuth;
+
+const styles = StyleSheet.create({});
