@@ -29,7 +29,9 @@ const signOut = async () => {
 
 const AnotherAuth = () => {
   const configGoogleSignIn = () => {
-    GoogleSignin.configure();
+    GoogleSignin.configure({
+      scopes: ["https://www.googleapis.com/auth/calendar.readonly"],
+    });
   };
   useEffect(() => {
     configGoogleSignIn(); // will execute everytime the component mounts
