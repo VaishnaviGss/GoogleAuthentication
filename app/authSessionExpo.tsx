@@ -1,22 +1,34 @@
+import * as AuthSession from "expo-auth-session";
+import * as Google from "expo-auth-session/providers/google";
+import * as WebBrowser from "expo-web-browser";
 import React, { useEffect, useState } from "react";
 import { Text, TouchableOpacity } from "react-native";
 
-import * as Google from "expo-auth-session/providers/google";
-
-// Please refer Section 2 below for obtaining Credentials
+WebBrowser.maybeCompleteAuthSession();
 const GOOGLE_ANDROID_CLIENT_ID =
   "735208641600-rn1dlm5nq80tr7crii56r0207qcj9uad.apps.googleusercontent.com";
-
+const redirectUri = AuthSession.makeRedirectUri({
+  scheme: "googleauthentication",
+});
 export default function Main() {
   const [userInfo, setUserInfo] = useState("");
   const [request, response, promptAsync] = Google.useAuthRequest({
     androidClientId: GOOGLE_ANDROID_CLIENT_ID,
+    redirectUri,
+    scopes: ["profile", "email"],
   });
 
   useEffect(() => {
     handleSignInWithGoogle();
   }, [response]);
-
+  useEffect(() => {
+    console.log(
+      AuthSession.makeRedirectUri({
+        scheme: "googleauthentication",
+        path: "SuccessScreen",
+      })
+    );
+  }, []);
   const handleSignInWithGoogle = async () => {
     if (response?.type === "success") {
       await getUserInfo(response?.authentication?.accessToken);

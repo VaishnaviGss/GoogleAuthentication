@@ -23,7 +23,8 @@ const signIn = async () => {
 };
 const signOut = async () => {
   GoogleSignin.revokeAccess();
-  GoogleSignin.signOut();
+  const response = await GoogleSignin.signOut();
+  console.log(response);
 };
 
 const AnotherAuth = () => {
@@ -35,7 +36,8 @@ const AnotherAuth = () => {
   }, []);
   return (
     <View>
-      <Button title="Click" onPress={signIn} />
+      <Button title="Log in" onPress={signIn} />
+      <Button title="signout" onPress={signOut} />
     </View>
   );
 };
